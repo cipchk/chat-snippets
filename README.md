@@ -46,6 +46,14 @@ your-project/.vscode/chat-snippets.yaml
 3. Focus on the AI chat input within the delay period
 4. Auto-paste completes the action
 
+## Keyboard Shortcuts
+
+| Keybinding | Command | Description |
+|-----------|---------|-------------|
+| `Cmd+/` (macOS) / `Ctrl+/` (Windows/Linux) | `ChatSnippets: Search Snippet` | Open QuickPick search panel to find and insert a snippet |
+
+> You can customize or disable these keybindings in VSCode Keyboard Shortcuts (`Cmd+K Cmd+S`).
+
 ## Configuration
 
 | Setting | Default | Description |

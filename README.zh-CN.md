@@ -39,10 +39,20 @@ your-project/.vscode/chat-snippets.yaml
 
 > **优先级**：插件使用**第一个**找到的文件。如需合并多个文件，将 `chatSnippets.mergeStrategy` 设为 `"merge"`。详见[配置](#配置)。
 
+## 使用
+
 1. 点击侧边栏中的 Snippet 节点
 2. 内容自动复制到剪贴板
 3. 在延迟时间内点击 AI 对话输入框聚焦
 4. 自动粘贴完成
+
+## 快捷键
+
+| 快捷键 | 命令 | 说明 |
+|--------|------|------|
+| `Cmd+/`（macOS）/ `Ctrl+/`（Windows/Linux） | `ChatSnippets: Search Snippet` | 打开 QuickPick 搜索面板，搜索并插入片段 |
+
+> 可在 VSCode 快捷键设置（`Cmd+K Cmd+S`）中自定义或禁用这些快捷键。
 
 ## 配置
 
