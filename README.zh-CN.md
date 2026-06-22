@@ -15,7 +15,29 @@
 - 数据以 YAML 文件存储，支持 Git 版本管理和手动编辑
 - 支持工作区级 / 用户级 / 自定义路径三种存储模式
 
-## 使用流程
+## YAML 文件存放位置
+
+插件按以下优先级查找 `chat-snippets.yaml`（未设置 `chatSnippets.filePath` 时）：
+
+**1. 工作区级** — 跟随当前项目，可通过 Git 共享
+```
+your-project/.vscode/chat-snippets.yaml
+```
+
+**2. 用户级** — 全局生效，仅自己可用
+```
+~/.vscode/chat-snippets.yaml
+```
+
+**3. 自定义路径** — 任意位置，通过 VSCode 设置指定
+```json
+// settings.json
+{
+  "chatSnippets.filePath": "/path/to/your/snippets.yaml"
+}
+```
+
+> **优先级**：插件使用**第一个**找到的文件。如需合并多个文件，将 `chatSnippets.mergeStrategy` 设为 `"merge"`。详见[配置](#配置)。
 
 1. 点击侧边栏中的 Snippet 节点
 2. 内容自动复制到剪贴板
@@ -29,6 +51,7 @@
 | `chatSnippets.filePath` | `""` | YAML 文件绝对路径（空 = 自动查找） |
 | `chatSnippets.mergeStrategy` | `"first"` | 多文件合并策略（first / merge） |
 | `chatSnippets.pasteDelay` | `1500` | 复制到粘贴的延迟时间（毫秒） |
+| `chatSnippets.appendNewline` | `false` | 是否在内容后追加换行符 |
 
 > **终端用户提示**：如果在终端（如 Claude Code 终端）中使用，终端的焦点管理更直接，可将 `pasteDelay` 设为 `100` 毫秒，粘贴几乎无等待。
 
@@ -61,9 +84,10 @@ snippets:
 ## 开发
 
 ```bash
-pnpm run watch   # 监听编译
-pnpm run compile # 编译
-pnpm run package # 打包 .vsix
+pnpm run watch    # 监听编译
+pnpm run compile  # 编译
+pnpm run package  # 打包 .vsix
+pnpm run typecheck # 类型检查
 ```
 
 按 `F5` 启动扩展开发主机进行调试。

@@ -14,6 +14,7 @@ TypeScript + VSCode Extension API + js-yaml（解析 YAML）
 
 ```
 chat-snippets/
+├── esbuild.js                 # esbuild 构建脚本（bundle 依赖）
 ├── src/
 │   ├── extension.ts          # 入口（activate）
 │   ├── treeView/
@@ -27,8 +28,9 @@ chat-snippets/
 ├── l10n/
 │   ├── bundle.l10n.json       # 源码字符串 — 中文（默认）
 │   └── bundle.l10n.en.json    # 源码字符串 — 英文
-├── package.nls.json           # package.json 静态文本 — 中文（默认）
-├── package.nls.en.json        # package.json 静态文本 — 英文
+├── package.nls.json           # package.json 静态文本 — 英文（默认，Marketplace 使用）
+├── package.nls.en.json        # package.json 静态文本 — 英文（显式）
+├── package.nls.zh-cn.json     # package.json 静态文本 — 中文
 ├── resources/icon.svg         # 活动栏图标
 ├── .vscode/chat-snippets.yaml # 默认 YAML 文件
 ├── .claude/
@@ -85,6 +87,7 @@ snippets:
 | `chatSnippets.mergeStrategy` | `"first"\|"merge"` | `"first"` | window | 多文件合并策略 |
 | `chatSnippets.pasteDelay` | `number` | `1500` | window | 延迟粘贴毫秒数 |
 | `chatSnippets.appendNewline` | `boolean` | `false` | window | 是否在内容后追加换行符 |
+| `chatSnippets.appendNewline` | `boolean` | `false` | window | 是否在内容后追加换行符 |
 
 ## 命令
 
@@ -107,7 +110,7 @@ snippets:
 ## 依赖
 
 - 运行时: `js-yaml`
-- 开发: `@types/vscode`、`typescript`、`@vscode/vsce`
+- 开发: `@types/vscode`、`typescript`、`esbuild`、`@vscode/vsce`
 
 VSCode 扩展开发的具体 API 参考见 Skill：`vscode-ext-dev`。
 发布相关操作见 Skill：`vscode-publish`。

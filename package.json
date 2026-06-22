@@ -2,7 +2,7 @@
   "name": "chat-snippets",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "cipchk",
   "icon": "resources/icon.png",
   "license": "MIT",
@@ -26,10 +26,11 @@
   "main": "./out/extension.js",
   "scripts": {
     "vscode:prepublish": "pnpm run compile",
-    "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./",
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
     "package": "vsce package --no-dependencies",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "pretest": "pnpm run compile"
   },
   "contributes": {
     "viewsContainers": {
@@ -129,6 +130,7 @@
     "@types/node": "^26.0.0",
     "@types/vscode": "^1.85.0",
     "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.28.1",
     "typescript": "^5.5.0"
   },
   "dependencies": {

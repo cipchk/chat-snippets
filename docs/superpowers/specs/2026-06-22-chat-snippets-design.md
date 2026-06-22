@@ -100,13 +100,15 @@ snippets:
 |---------|------|--------|-------|------|
 | `chatSnippets.filePath` | `string` | `""` | machine | YAML 文件绝对路径（空 = 自动查找） |
 | `chatSnippets.mergeStrategy` | `"first" \| "merge"` | `"first"` | window | 多 YAML 文件存在时的处理策略 |
-| `chatSnippets.pasteDelay` | `number` | `1000` | window | 复制后到自动粘贴的延迟时间（毫秒） |
+| `chatSnippets.pasteDelay` | `number` | `1500` | window | 复制后到自动粘贴的延迟时间（毫秒） |
+| `chatSnippets.appendNewline` | `boolean` | `false` | window | 在内容后追加换行符 |
 
 ## 命令
 
 | 命令 ID | 标题（中文） | 说明 |
 |---------|-------------|------|
 | `chatSnippets.insert` | 插入 Snippet | 复制内容并延迟粘贴（TreeView 节点点击触发） |
+| `chatSnippets.quickPick` | 搜索 Snippet | 弹出 QuickPick 搜索面板，选择后自动插入（快捷键 `Cmd+/`） |
 | `chatSnippets.refresh` | 刷新 | 重新加载 YAML 数据（视图标题栏按钮） |
 | `chatSnippets.openFile` | 打开配置文件 | 跳转到 YAML 源文件（命令面板调用） |
 
@@ -118,8 +120,8 @@ snippets:
 ## 发布到 VSCode Marketplace
 
 ```bash
-pnpm run package               # 打包验证
-vsce publish --no-dependencies # 发布
+pnpm run package  # 打包验证，产物为 .vsix
+vsce publish      # 发布到 Marketplace（需先登录 vsce login）
 ```
 
 修改 `package.json` 中的 `version` 字段后重复以上步骤。
@@ -127,23 +129,29 @@ vsce publish --no-dependencies # 发布
 ### .vscodeignore
 
 打包时排除以下文件：
-- `src/**`（源码）
-- `tsconfig.json`、`node_modules/**`
-- `.gitignore`、`.editorconfig`、`**/*.ts`、`**/*.map`
-- `.claude/**`、`docs/**`（开发文档不进入扩展包）
+- `src/**`、`tsconfig.json`、`node_modules/**`
+- `**/*.ts`、`**/*.map`、`esbuild.js`（构建脚本）
+- `pnpm-lock.yaml`、`pnpm-workspace.yaml`（包管理文件）
+- `out/commands/**`、`out/storage/**`、`out/treeView/**`（旧 tsc 中间产物）
+- `.gitignore`、`.editorconfig`、`.claude/**`、`.superpowers/**`、`docs/**`（开发文档）
+- `CLAUDE.md`、`.vscode/launch.json`、`.vscode/tasks.json`（调试配置）
 
 ## 国际化
 
-默认语言为中文，支持英文。使用 VSCode 标准 i18n 机制：
+使用 VSCode 标准 i18n 机制：
 
-- `package.nls.json` / `package.nls.en.json` — 静态文本翻译
-- `l10n/bundle.l10n.json` / `l10n/bundle.l10n.en.json` — 源码字符串翻译
+- `package.nls.json` — 静态文本翻译（英文，作为默认/Marketplace 回退语言）
+- `package.nls.en.json` — 静态文本翻译（英文显式）
+- `package.nls.zh-cn.json` — 静态文本翻译（中文）
+- `l10n/bundle.l10n.json` — 源码字符串翻译（中文，默认）
+- `l10n/bundle.l10n.en.json` — 源码字符串翻译（英文）
 
 ## 技术栈
 
 - **TypeScript**
 - **VSCode Extension API**（TreeDataProvider + TreeView + Clipboard）
 - **js-yaml**（YAML 解析）
+- **esbuild**（打包构建，将 js-yaml 内联 bundle 至输出文件）
 - **@vscode/vsce**（打包工具）
 - **pnpm**（包管理器）
 - 无前端框架，无 WebView
@@ -152,6 +160,7 @@ vsce publish --no-dependencies # 发布
 
 ```
 chat-snippets/
+├── esbuild.js                 # esbuild 构建脚本（bundle 依赖到 out/extension.js）
 ├── src/
 │   ├── extension.ts          # 插件入口（activate / deactivate）
 │   ├── treeView/
@@ -160,21 +169,24 @@ chat-snippets/
 │   ├── storage/
 │   │   └── yamlLoader.ts     # YAML 文件查找、加载、合并
 │   └── commands/
-│       └── insert.ts         # 插入命令（复制 → 延迟 → 粘贴）
+│       ├── insert.ts         # 插入命令（复制 → 延迟 → 粘贴）
+│       └── quickPick.ts      # QuickPick 搜索面板
 ├── l10n/
 │   ├── bundle.l10n.json      # 源码字符串 — 中文（默认）
 │   └── bundle.l10n.en.json   # 源码字符串 — 英文
-├── package.nls.json          # package.json 静态文本 — 中文（默认）
-├── package.nls.en.json       # package.json 静态文本 — 英文
+├── package.nls.json          # package.json 静态文本 — 英文（默认/Marketplace）
+├── package.nls.en.json       # package.json 静态文本 — 英文（显式）
+├── package.nls.zh-cn.json    # package.json 静态文本 — 中文
 ├── resources/
 │   └── icon.svg              # 活动栏图标（24x24 SVG，必填）
 ├── .vscode/
 │   └── chat-snippets.yaml    # 示例/默认 YAML 文件（工作区级）
+├── pnpm-workspace.yaml       # pnpm 工作区配置（允许 esbuild 构建）
 ├── .gitignore                 # Git 忽略规则
 ├── .vscodeignore              # 打包时忽略的文件
 ├── LICENSE                    # MIT 许可证
 ├── package.json               # 插件清单
-├── tsconfig.json
+├── tsconfig.json              # 仅用于类型检查（tsc --noEmit）
 ├── CLAUDE.md
 └── .claude/
     ├── settings.json

@@ -1,13 +1,13 @@
 {
 	"extension.displayName": "ChatSnippets",
-	"extension.description": "管理常用文本片段，一键复制并粘贴到 AI 对话输入框",
-	"command.insert.title": "插入 Snippet",
-	"command.refresh.title": "刷新",
-	"command.quickPick.title": "搜索 Snippet",
-	"command.openFile.title": "打开配置文件",
+	"extension.description": "Manage text snippets, copy and paste to AI chat input with one click",
+	"command.insert.title": "Insert Snippet",
+	"command.refresh.title": "Refresh",
+	"command.quickPick.title": "Search Snippet",
+	"command.openFile.title": "Open Config File",
 	"view.tree.name": "Snippets",
-	"config.filePath.description": "YAML 文件的绝对路径。为空时自动查找。",
-	"config.mergeStrategy.description": "多 YAML 文件存在时的合并策略。",
-	"config.pasteDelay.description": "复制后延迟粘贴的毫秒数。",
-	"config.appendNewline.description": "始终在内容后追加换行符。"
+	"config.filePath.description": "Absolute path to YAML file. Empty for auto-discovery.",
+	"config.mergeStrategy.description": "Merge strategy when multiple YAML files exist.",
+	"config.pasteDelay.description": "Delay in milliseconds before auto-paste.",
+	"config.appendNewline.description": "Always append a newline after the content."
 }

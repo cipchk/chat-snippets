@@ -15,6 +15,30 @@ Manage frequently-used text snippets, copy them with one click, and auto-paste i
 - Data stored in YAML files, supports Git version control and manual editing
 - Supports workspace-level, user-level, and custom-path storage modes
 
+## YAML File Location
+
+The extension looks for `chat-snippets.yaml` in the following order (unless `chatSnippets.filePath` is set):
+
+**1. Workspace-level** — scoped to the current project, shareable via Git
+```
+your-project/.vscode/chat-snippets.yaml
+```
+
+**2. User-level** — global across all workspaces, personal to you
+```
+~/.vscode/chat-snippets.yaml
+```
+
+**3. Custom path** — any location on disk, configured in VSCode settings
+```json
+// settings.json
+{
+  "chatSnippets.filePath": "/path/to/your/snippets.yaml"
+}
+```
+
+> **Priority**: The extension uses the **first** file it finds. To combine multiple files, set `chatSnippets.mergeStrategy` to `"merge"`. See [Configuration](#configuration) below.
+
 ## Usage
 
 1. Click a Snippet node in the sidebar
@@ -29,6 +53,7 @@ Manage frequently-used text snippets, copy them with one click, and auto-paste i
 | `chatSnippets.filePath` | `""` | Absolute path to YAML file (empty = auto-detect) |
 | `chatSnippets.mergeStrategy` | `"first"` | Multi-file merge strategy (first / merge) |
 | `chatSnippets.pasteDelay` | `1500` | Delay in milliseconds before auto-paste |
+| `chatSnippets.appendNewline` | `false` | Always append a newline after the content |
 
 > **Terminal users**: In terminals (e.g., Claude Code terminal), focus management is more direct. Set `pasteDelay` to `100` ms for nearly instant pasting.
 
@@ -61,9 +86,10 @@ snippets:
 ## Development
 
 ```bash
-pnpm run watch   # Watch mode compilation
-pnpm run compile # Compile once
-pnpm run package # Package .vsix
+pnpm run watch    # Watch mode compilation
+pnpm run compile  # Compile once
+pnpm run package  # Package .vsix
+pnpm run typecheck # Type-check without emitting
 ```
 
 Press `F5` to launch the Extension Development Host for debugging.
