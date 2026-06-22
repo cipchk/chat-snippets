@@ -1,0 +1,14 @@
+src/**
+tsconfig.json
+node_modules/**
+.gitignore
+.editorconfig
+**/*.ts
+**/*.map
+.claude/**
+.superpowers/**
+docs/**
+CLAUDE.md
+pnpm-lock.yaml
+.vscode/launch.json
+.vscode/tasks.json

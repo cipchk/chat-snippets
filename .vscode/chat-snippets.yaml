@@ -1,0 +1,28 @@
+version: 1
+snippets:
+  - name: Code Review
+    content: |
+      请帮我审查以下代码变更，重点关注：
+      1. 逻辑正确性
+      2. 潜在的性能问题
+      3. 代码风格一致性
+    category: 通用
+    description: 代码审查提示词
+
+  - name: Component
+    content: |
+      请使用 Angular 生成一个组件，包含模板和样式。
+    category: Angular
+    description: Angular 组件生成
+
+  - name: Commit Message
+    content: |
+      feat: 简要描述变更内容
+    category: 通用
+    description: Git 提交信息模板
+
+  - name: Service
+    content: |
+      请使用 Angular 生成一个 Service，实现 HTTP 数据请求。
+    category: Angular
+    description: Angular 服务生成

@@ -1,0 +1,13 @@
+{
+	"extension.displayName": "ChatSnippets",
+	"extension.description": "Manage text snippets, copy and paste to AI chat input with one click",
+	"command.insert.title": "Insert Snippet",
+	"command.refresh.title": "Refresh",
+	"command.quickPick.title": "Search Snippet",
+	"command.openFile.title": "Open Config File",
+	"view.tree.name": "Snippets",
+	"config.filePath.description": "Absolute path to YAML file. Empty for auto-discovery.",
+	"config.mergeStrategy.description": "Merge strategy when multiple YAML files exist.",
+	"config.pasteDelay.description": "Delay in milliseconds before auto-paste.",
+	"config.appendNewline.description": "Always append a newline after the content."
+}
