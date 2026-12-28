@@ -4,108 +4,44 @@
 [![Visual Studio Marketplace Version](https://img.shields.io/visual-studio-marketplace/v/cipchk.chat-snippets)](https://marketplace.visualstudio.com/items?itemName=cipchk.chat-snippets)
 [![Visual Studio Marketplace Installs](https://img.shields.io/visual-studio-marketplace/i/cipchk.chat-snippets)](https://marketplace.visualstudio.com/items?itemName=cipchk.chat-snippets)
 
-> **中文版说明请见 [README.zh-CN.md](README.zh-CN.md)**
+ChatSnippets keeps reusable text snippets in YAML and inserts them into AI chat inputs. It has integrations for VSCode and DeepSeek Harness (DSH), both reading the same `chat-snippets.yaml` format.
 
-Manage frequently-used text snippets, copy them with one click, and auto-paste into AI chat input boxes.
+English | [简体中文](README.zh-CN.md)
 
-## Features
+## Install
 
-- Tree view in the sidebar, organized by category
-- Click a node → auto-copy to clipboard → auto-paste after 1.5s delay
-- Data stored in YAML files, supports Git version control and manual editing
-- Supports workspace-level, user-level, and custom-path storage modes
+- **VSCode** — install [ChatSnippets from Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=cipchk.chat-snippets).
+- **DeepSeek Harness (DSH)** — open **Plugins → Add plugin** and enter `chat-snippets-dsh` ([npm](https://www.npmjs.com/package/chat-snippets-dsh)).
 
-## YAML File Location
+## Templates
 
-The extension looks for `chat-snippets.yaml` in the following order (unless `chatSnippets.filePath` is set):
-
-**1. Workspace-level** — scoped to the current project, shareable via Git
-```
-your-project/.vscode/chat-snippets.yaml
-```
-
-**2. User-level** — global across all workspaces, personal to you
-```
-~/.vscode/chat-snippets.yaml
-```
-
-**3. Custom path** — any location on disk, configured in VSCode settings
-```json
-// settings.json
-{
-  "chatSnippets.filePath": "/path/to/your/snippets.yaml"
-}
-```
-
-> **Priority**: The extension uses the **first** file it finds. To combine multiple files, set `chatSnippets.mergeStrategy` to `"merge"`. See [Configuration](#configuration) below.
-
-## Usage
-
-1. Click a Snippet node in the sidebar
-2. Content is automatically copied to the clipboard
-3. Focus on the AI chat input within the delay period
-4. Auto-paste completes the action
-
-## Keyboard Shortcuts
-
-| Keybinding | Command | Description |
-|-----------|---------|-------------|
-| `Cmd+/` (macOS) / `Ctrl+/` (Windows/Linux) | `ChatSnippets: Search Snippet` | Open QuickPick search panel to find and insert a snippet |
-
-> You can customize or disable these keybindings in VSCode Keyboard Shortcuts (`Cmd+K Cmd+S`).
-
-## Configuration
-
-| Setting | Default | Description |
-|---------|---------|-------------|
-| `chatSnippets.filePath` | `""` | Absolute path to YAML file (empty = auto-detect) |
-| `chatSnippets.mergeStrategy` | `"first"` | Multi-file merge strategy (first / merge) |
-| `chatSnippets.pasteDelay` | `1500` | Delay in milliseconds before auto-paste |
-| `chatSnippets.appendNewline` | `false` | Always append a newline after the content |
-
-> **Terminal users**: In terminals (e.g., Claude Code terminal), focus management is more direct. Set `pasteDelay` to `100` ms for nearly instant pasting.
-
-## YAML Data Format
-
-Define your snippets in `.vscode/chat-snippets.yaml`:
+Templates live in `chat-snippets.yaml`. Both integrations read the same schema:
 
 ```yaml
 version: 1
 snippets:
   - name: Code Review
+    category: Review
+    description: Review a code change
     content: |
-      Please review the following code changes, focusing on:
-      1. Logical correctness
-      2. Potential performance issues
-      3. Code style consistency
-    category: General
-
-  - name: Commit Message
-    content: |
-      feat: brief description of changes
-    category: General
-
-  - name: Component
-    content: |
-      Please generate an Angular component with template and styles.
-    category: Angular
+      Please review this change for correctness, performance, and style.
 ```
 
-## Development
+- `name`, `category`, and `content` are required and must not be empty.
+- `description` is optional.
+- `content` supports plain text and Markdown.
 
-```bash
-pnpm run watch    # Watch mode compilation
-pnpm run compile  # Compile once
-pnpm run package  # Package .vsix
-pnpm run typecheck # Type-check without emitting
-```
+For a shared workspace file, use `.vscode/chat-snippets.yaml`. Full file lookup and merge rules are documented by each host.
 
-Press `F5` to launch the Extension Development Host for debugging.
+## Use
+
+Use the snippet interface provided by your host to find a template by name, category, or description and insert it into the current AI chat input. Search does not inspect template bodies, and snippets are not sent automatically.
+
+The controls, shortcuts, and settings that differ between hosts are documented separately:
+
+- [VSCode extension](packages/vscode-extension/README.md)
+- [DeepSeek Harness plugin](packages/dsh-plugin/README.md) · [details](packages/dsh-plugin/docs/DETAIL.en.md)
 
 ## License
 
 [MIT](LICENSE) © 2026 cipchk
-
----
-
-> Built from scratch with the assistance of **DeepSeek**.

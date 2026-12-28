@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Chat Snippets",
+    "description": "通过快捷键或输入框按钮搜索 YAML 片段，并插入当前对话。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

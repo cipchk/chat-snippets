@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Chat Snippets",
+    "description": "Search YAML snippets from a shortcut or the composer and insert them into the current conversation.",
+    "detail": "docs/DETAIL.en.md"
+  }
+}

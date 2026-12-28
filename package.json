@@ -1,140 +1,22 @@
 {
-  "name": "chat-snippets",
-  "displayName": "%extension.displayName%",
-  "description": "%extension.description%",
-  "version": "1.0.1",
-  "publisher": "cipchk",
-  "icon": "resources/icon.png",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/cipchk/chat-snippets"
-  },
-  "engines": {
-    "vscode": "^1.85.0"
-  },
-  "l10n": "./l10n",
-  "categories": [
-    "Other"
-  ],
-  "keywords": [
-    "snippet",
-    "chat",
-    "AI",
-    "template"
-  ],
-  "main": "./out/extension.js",
+  "name": "chat-snippets-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ChatSnippets workspace: VSCode 扩展、DSH 插件与共享核心。",
   "scripts": {
-    "vscode:prepublish": "pnpm run compile",
-    "compile": "node esbuild.js",
-    "watch": "node esbuild.js --watch",
-    "package": "vsce package --no-dependencies",
-    "typecheck": "tsc --noEmit",
-    "pretest": "pnpm run compile"
+    "build:core": "pnpm --filter @chat-snippets/core build",
+    "test:core": "pnpm --filter @chat-snippets/core test",
+    "build:vscode": "pnpm --filter chat-snippets compile",
+    "typecheck:vscode": "pnpm --filter chat-snippets typecheck",
+    "build:dsh": "pnpm run build:core && pnpm --filter chat-snippets-dsh build",
+    "typecheck:dsh": "pnpm run build:core && pnpm --filter chat-snippets-dsh typecheck",
+    "build": "pnpm run build:vscode && pnpm run build:dsh",
+    "compile": "pnpm run build:vscode",
+    "watch": "pnpm --filter chat-snippets watch",
+    "typecheck": "pnpm run typecheck:vscode && pnpm run typecheck:dsh",
+    "package": "pnpm --filter chat-snippets package",
+    "test": "pnpm run test:core && pnpm --filter chat-snippets-dsh test"
   },
-  "contributes": {
-    "viewsContainers": {
-      "activitybar": [
-        {
-          "id": "chatSnippets",
-          "title": "ChatSnippets",
-          "icon": "resources/icon.svg"
-        }
-      ]
-    },
-    "views": {
-      "chatSnippets": [
-        {
-          "id": "chatSnippets.tree",
-          "name": "%view.tree.name%",
-          "icon": "resources/icon.svg",
-          "type": "tree"
-        }
-      ]
-    },
-    "commands": [
-      {
-        "command": "chatSnippets.insert",
-        "title": "%command.insert.title%",
-        "category": "ChatSnippets"
-      },
-      {
-        "command": "chatSnippets.refresh",
-        "title": "%command.refresh.title%",
-        "category": "ChatSnippets"
-      },
-      {
-        "command": "chatSnippets.quickPick",
-        "title": "%command.quickPick.title%",
-        "category": "ChatSnippets"
-      },
-      {
-        "command": "chatSnippets.openFile",
-        "title": "%command.openFile.title%",
-        "category": "ChatSnippets"
-      }
-    ],
-    "keybindings": [
-      {
-        "command": "chatSnippets.quickPick",
-        "key": "ctrl+/",
-        "mac": "cmd+/"
-      }
-    ],
-    "menus": {
-      "view/title": [
-        {
-          "command": "chatSnippets.refresh",
-          "when": "view == chatSnippets.tree",
-          "group": "navigation"
-        }
-      ]
-    },
-    "configuration": {
-      "title": "ChatSnippets",
-      "properties": {
-        "chatSnippets.filePath": {
-          "type": "string",
-          "default": "",
-          "description": "%config.filePath.description%",
-          "scope": "machine"
-        },
-        "chatSnippets.mergeStrategy": {
-          "type": "string",
-          "default": "first",
-          "enum": [
-            "first",
-            "merge"
-          ],
-          "description": "%config.mergeStrategy.description%",
-          "scope": "window"
-        },
-        "chatSnippets.pasteDelay": {
-          "type": "number",
-          "default": 1500,
-          "minimum": 100,
-          "description": "%config.pasteDelay.description%",
-          "scope": "window"
-        },
-        "chatSnippets.appendNewline": {
-          "type": "boolean",
-          "default": false,
-          "description": "%config.appendNewline.description%",
-          "scope": "window"
-        }
-      }
-    }
-  },
-  "devDependencies": {
-    "@types/js-yaml": "^4.0.9",
-    "@types/node": "^26.0.0",
-    "@types/vscode": "^1.85.0",
-    "@vscode/vsce": "^3.0.0",
-    "esbuild": "^0.28.1",
-    "typescript": "^5.5.0"
-  },
-  "dependencies": {
-    "js-yaml": "^4.1.0"
-  },
-  "packageManager": "pnpm@10.33.0+sha512.10568bb4a6afb58c9eb3630da90cc9516417abebd3fabbe6739f0ae795728da1491e9db5a544c76ad8eb7570f5c4bb3d6c637b2cb41bfdcdb47fa823c8649319"
+  "license": "MIT",
+  "packageManager": "pnpm@12.31.0+sha512.90cdfee8c65ef9820815252693b0ca14d16bb15283fb5729d82b37dc33c46f69a0dc2539c0cca8a7f737a5a1e20a351d630611ce0809504f824daa7e36f4b9d0"
 }
