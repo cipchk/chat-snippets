@@ -1,0 +1,146 @@
+{
+  "name": "chat-snippets",
+  "displayName": "%extension.displayName%",
+  "description": "%extension.description%",
+  "version": "1.0.2",
+  "publisher": "cipchk",
+  "icon": "resources/icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cipchk/chat-snippets"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "l10n": "./l10n",
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "snippet",
+    "chat",
+    "AI",
+    "template"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "pnpm run compile",
+    "build:core": "pnpm --filter @chat-snippets/core build",
+    "compile": "pnpm run build:core && node esbuild.js",
+    "watch": "pnpm run build:core && node esbuild.js --watch",
+    "package": "vsce package --no-dependencies",
+    "typecheck": "pnpm run build:core && tsc --noEmit",
+    "pretest": "pnpm run compile"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "chatSnippets",
+          "title": "ChatSnippets",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "chatSnippets": [
+        {
+          "id": "chatSnippets.tree",
+          "name": "%view.tree.name%",
+          "icon": "resources/icon.svg",
+          "when": "config.chatSnippets.showEntry",
+          "type": "tree"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "chatSnippets.insert",
+        "title": "%command.insert.title%",
+        "category": "ChatSnippets"
+      },
+      {
+        "command": "chatSnippets.refresh",
+        "title": "%command.refresh.title%",
+        "category": "ChatSnippets"
+      },
+      {
+        "command": "chatSnippets.quickPick",
+        "title": "%command.quickPick.title%",
+        "category": "ChatSnippets"
+      },
+      {
+        "command": "chatSnippets.openFile",
+        "title": "%command.openFile.title%",
+        "category": "ChatSnippets"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "chatSnippets.quickPick",
+        "key": "ctrl+/",
+        "mac": "cmd+/"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "chatSnippets.refresh",
+          "when": "view == chatSnippets.tree",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ChatSnippets",
+      "properties": {
+        "chatSnippets.showEntry": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.showEntry.description%",
+          "scope": "window"
+        },
+        "chatSnippets.filePath": {
+          "type": "string",
+          "default": "",
+          "description": "%config.filePath.description%",
+          "scope": "machine"
+        },
+        "chatSnippets.mergeStrategy": {
+          "type": "string",
+          "default": "first",
+          "enum": [
+            "first",
+            "merge"
+          ],
+          "description": "%config.mergeStrategy.description%",
+          "scope": "window"
+        },
+        "chatSnippets.pasteDelay": {
+          "type": "number",
+          "default": 1500,
+          "minimum": 100,
+          "description": "%config.pasteDelay.description%",
+          "scope": "window"
+        },
+        "chatSnippets.appendNewline": {
+          "type": "boolean",
+          "default": false,
+          "description": "%config.appendNewline.description%",
+          "scope": "window"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.28.1",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "@chat-snippets/core": "workspace:*"
+  }
+}

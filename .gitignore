@@ -1,5 +1,12 @@
 node_modules/
 out/
-dist/
+/dist/
+packages/core/dist/
 *.vsix
 .DS_Store
+
+# VSCode 扩展在构建时生成的图标副本
+packages/vscode-extension/resources/icon.png
+packages/vscode-extension/resources/icon.svg
+
+# DSH 插件通过 GitHub 直接安装，dist/ 与 icon.png 随仓库提交
