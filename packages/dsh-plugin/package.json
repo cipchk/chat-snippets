@@ -39,7 +39,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "pnpm run build && node --test test/host.test.mjs"
+    "test": "pnpm run build && node --test test/*.test.mjs"
   },
   "devDependencies": {
     "@chat-snippets/core": "workspace:*",

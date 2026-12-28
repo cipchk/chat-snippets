@@ -44,7 +44,7 @@ DSH 插件优先从 npm 安装 `chat-snippets-dsh`；`github:cipchk/chat-snippet
 
 ```bash
 pnpm run build          # 构建 VSCode 扩展和 DSH 插件
-pnpm run test           # 共享 core 测试 + DSH Host 测试
+pnpm run test           # 共享 core 测试 + DSH Host/Client 测试
 pnpm run typecheck      # 两个插件的类型检查
 pnpm run build:vscode   # 只构建 VSCode 扩展
 pnpm run build:dsh      # 只构建 DSH 插件（dist 与 icon.png 需提交）
